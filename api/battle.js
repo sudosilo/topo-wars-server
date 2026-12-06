@@ -80,9 +80,15 @@ async function save(id, rec) {
 }
 function sideOf(rec, token) {
   if (typeof token !== 'string' || !token) return 0;
-  if (token === rec.t[1]) return 1;
-  if (token === rec.t[2]) return 2;
+  if (sameToken(token, rec.t[1])) return 1;
+  if (sameToken(token, rec.t[2])) return 2;
   return 0;
+}
+function sameToken(a, b) {
+  if (typeof b !== 'string' || !b) return false;
+  const ha = crypto.createHash('sha256').update(a).digest();
+  const hb = crypto.createHash('sha256').update(b).digest();
+  return crypto.timingSafeEqual(ha, hb);
 }
 
 // A fresh battle straight from Engine.create: nobody has moved and nobody has extra supply.
